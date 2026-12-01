@@ -1,0 +1,258 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ôn luyện Kỹ thuật thi công</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: hero xanh đậm toàn chiều rộng, 3 chương xếp ngang (xuống 1 cột trên điện thoại), form đăng ký dạng băng nền xanh nhạt */
+:root {
+  --bg: #ffffff;
+  --surface: #f2f7fd;
+  --fg: #0b2a4a;
+  --muted: #4e6a88;
+  --line: #d5e3f3;
+  --accent: #0a5cc2;
+  --accent-fg: #ffffff;
+  --hero-a: #0a3d7a;
+  --hero-b: #0a5cc2;
+  --hero-fg: #ffffff;
+  --hero-muted: #c6dcf6;
+  --ok: #0c7a4b;
+  --err: #b3261e;
+  --font-display: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", "Be Vietnam Pro", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1626; --surface: #0f2038; --fg: #e8f1fc; --muted: #9bb4d1; --line: #1e3659;
+    --accent: #5aa2ff; --accent-fg: #06182e; --hero-a: #08294f; --hero-b: #0b4a96;
+    --ok: #4fd49a; --err: #ff8a80; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1626; --surface: #0f2038; --fg: #e8f1fc; --muted: #9bb4d1; --line: #1e3659;
+  --accent: #5aa2ff; --accent-fg: #06182e; --hero-a: #08294f; --hero-b: #0b4a96;
+  --ok: #4fd49a; --err: #ff8a80; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+.label { font-family: var(--font-display); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+.hero { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem); padding-bottom: 4rem; }
+.hero .label { color: var(--hero-muted); }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; margin: .75rem 0 1rem; max-width: 18ch; }
+.hero p { color: var(--hero-muted); max-width: 56ch; margin: 0 0 1.75rem; font-size: 1.05rem; }
+.btn { display: inline-block; font: 600 1rem var(--font-display); background: #fff; color: #0a3d7a; border: 0; border-radius: 8px; padding: .8rem 1.4rem; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #e4efff; }
+.stats { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.25); font-size: .9rem; color: var(--hero-muted); }
+.stats b { color: #fff; font-family: var(--font-display); font-size: 1.25rem; margin-right: .35rem; }
+
+section { padding-block: 3.5rem; }
+.sec-head { max-width: 60ch; margin-bottom: 2rem; }
+.sec-head .label { color: var(--accent); }
+.sec-head h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 700; margin-top: .5rem; }
+.sec-head p { color: var(--muted); margin: .6rem 0 0; }
+
+.chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; align-items: start; }
+.chapter { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.chapter .label { color: var(--accent); }
+.chapter h3 { font-size: 1.25rem; font-weight: 700; }
+.chapter ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; display: grid; gap: .35rem; }
+.key { margin-top: auto; background: var(--surface); border-radius: 8px; padding: .8rem 1rem; font-size: .88rem; }
+.key b { display: block; font-family: var(--font-display); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+.std { font-size: .8rem; color: var(--muted); }
+
+.signup { background: var(--surface); border-block: 1px solid var(--line); }
+.signup .inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+@media (max-width: 760px) { .signup .inner { grid-template-columns: 1fr; gap: 1.5rem; } }
+form { display: grid; gap: .75rem; min-width: 0; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; }
+label { font-size: .85rem; font-weight: 600; }
+input { width: 100%; font: 1rem var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .75rem .9rem; }
+input:focus-visible, .btn:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fld { flex: 1 1 200px; display: grid; gap: .3rem; min-width: 0; }
+.submit { background: var(--accent); color: var(--accent-fg); }
+.submit:hover { background: var(--accent); filter: brightness(1.08); }
+.submit:disabled { opacity: .6; cursor: wait; }
+#msg { min-height: 1.5em; font-size: .92rem; margin: 0; }
+#msg.ok { color: var(--ok); } #msg.err { color: var(--err); }
+.quiz { border-top: 1px solid var(--line); padding-top: 1rem; }
+.quiz summary { cursor: pointer; font: 600 .95rem var(--font-display); color: var(--accent); }
+.quiz summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#quiz { margin-top: 1rem; display: grid; gap: .75rem; }
+.q-meta { font-size: .8rem; color: var(--muted); }
+.q-text { font: 600 1rem var(--font-display); margin: 0; }
+.opts { display: grid; gap: .5rem; }
+.opt { text-align: left; font: .92rem var(--font-body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .8rem; cursor: pointer; width: 100%; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.good { border-color: var(--ok); background: var(--surface); color: var(--ok); font-weight: 600; }
+.opt.bad { border-color: var(--err); color: var(--err); }
+.opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.q-exp { font-size: .88rem; background: var(--surface); border-radius: 8px; padding: .7rem .9rem; margin: 0; }
+.q-next { align-self: start; background: var(--accent); color: var(--accent-fg); font: 600 .9rem var(--font-display); border: 0; border-radius: 8px; padding: .6rem 1.1rem; cursor: pointer; }
+.q-next:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+footer { padding-block: 2rem; color: var(--muted); font-size: .85rem; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="label">Đại học Xây dựng Hà Nội · Ôn thi học phần</div>
+    <h1>Ôn luyện Kỹ thuật thi công</h1>
+    <p>Hệ thống lại những nội dung hay ra thi nhất: công tác đất, bê tông cốt thép toàn khối và thi công cọc. Ngắn gọn, bám theo tiêu chuẩn TCVN.</p>
+    <a class="btn" href="#dang-ky">Đăng ký nhận tài liệu</a>
+    <div class="stats"><span><b>3</b>chương trọng tâm</span><span><b>5</b>tiêu chuẩn TCVN</span><span><b>0đ</b>miễn phí</span></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="label">Nội dung nổi bật</div>
+        <h2>Ba chương cần nắm chắc trước kỳ thi</h2>
+        <p>Mỗi chương gồm các ý chính và một công thức hoặc quy định hay bị hỏi.</p>
+      </div>
+      <div class="chapters">
+        <article class="chapter">
+          <div class="label">Chương 1</div>
+          <h3>Công tác đất</h3>
+          <ul>
+            <li>Phân loại đất, hệ số tơi xốp và độ chặt</li>
+            <li>Tính khối lượng đào đắp hố móng, hố đào có mái dốc</li>
+            <li>Biện pháp chống sạt lở, hạ mực nước ngầm</li>
+            <li>Chọn máy đào, máy ủi, máy lu và đầm nén</li>
+          </ul>
+          <div class="key"><b>Cần nhớ</b>Ks = V đất tơi / V đất nguyên thổ. Độ chặt K = γ<sub>k</sub> / γ<sub>k max</sub>.</div>
+          <div class="std">TCVN 4447:2012 · TCVN 9361:2012</div>
+          <details class="quiz">
+            <summary>Làm 10 câu trắc nghiệm</summary>
+            <div id="quiz"></div>
+          </details>
+        </article>
+        <article class="chapter">
+          <div class="label">Chương 2</div>
+          <h3>Bê tông cốt thép toàn khối</h3>
+          <ul>
+            <li>Cốp pha, cây chống, giàn giáo: tính tải trọng và độ võng</li>
+            <li>Gia công, nối buộc và nghiệm thu cốt thép</li>
+            <li>Vận chuyển, đổ, đầm và bảo dưỡng bê tông</li>
+            <li>Mạch ngừng thi công và cách xử lý</li>
+          </ul>
+          <div class="key"><b>Cần nhớ</b>Bảo dưỡng ẩm liên tục để bê tông đạt cường độ, tháo cốp pha theo cường độ đạt được.</div>
+          <div class="std">TCVN 4453:1995</div>
+        </article>
+        <article class="chapter">
+          <div class="label">Chương 3</div>
+          <h3>Thi công cọc</h3>
+          <ul>
+            <li>Cọc đóng và cọc ép: chọn búa, lực ép, độ chối</li>
+            <li>Cọc khoan nhồi: khoan, dung dịch giữ thành, đổ bê tông</li>
+            <li>Kiểm tra chất lượng cọc, thí nghiệm nén tĩnh</li>
+            <li>Sự cố thường gặp và cách khắc phục</li>
+          </ul>
+          <div class="key"><b>Cần nhớ</b>Đóng và ép cọc dừng theo điều kiện chối hoặc lực ép thiết kế đã được chọn trước.</div>
+          <div class="std">TCVN 9394:2012 · TCVN 9395:2012</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="dang-ky">
+    <div class="wrap inner">
+      <div>
+        <div class="label" style="color:var(--accent)">Đăng ký nhận tài liệu</div>
+        <h2 style="font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700;margin:.5rem 0 .6rem">Nhận đề cương và bài tập qua Gmail</h2>
+        <p style="color:var(--muted);margin:0">Nhập tên và địa chỉ Gmail của bạn. Mỗi tài khoản chỉ có một đăng ký, gửi lại sẽ cập nhật thông tin cũ.</p>
+      </div>
+      <form id="f" novalidate>
+        <div class="row">
+          <div class="fld"><label for="name">Họ và tên</label><input id="name" name="name" autocomplete="name" placeholder="Nguyễn Văn A" required></div>
+          <div class="fld"><label for="email">Gmail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="ten.ban@gmail.com" required></div>
+        </div>
+        <button class="btn submit" id="go" type="submit">Đăng ký</button>
+        <p id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var Q = [
+    ["Hệ số tơi xốp ban đầu Ks của đất được định nghĩa là tỷ số giữa:", ["Thể tích đất nguyên thổ / thể tích đất sau khi đào lên", "Thể tích đất sau khi đào lên (đất tơi) / thể tích đất nguyên thổ", "Thể tích đất đã đầm chặt / thể tích đất nguyên thổ", "Khối lượng đất khô / thể tích đất ướt"], 1, "Đất đào lên bị tơi ra nên thể tích tăng, vì vậy Ks = V đất tơi / V nguyên thổ và luôn lớn hơn 1."],
+    ["Độ chặt K của đất đắp được xác định bằng:", ["Dung trọng khô thực tế / dung trọng khô lớn nhất (thí nghiệm đầm nén tiêu chuẩn)", "Dung trọng ướt lớn nhất / dung trọng khô thực tế", "Độ ẩm thực tế / độ ẩm tối ưu", "Thể tích đất tơi / thể tích đất đã đầm"], 0, "K = γk / γk max. Giá trị K yêu cầu (ví dụ 0,90 hoặc 0,95) do thiết kế quy định tùy hạng mục đắp."],
+    ["Đào 500 m³ đất nguyên thổ có hệ số tơi xốp ban đầu Ks = 1,25. Thể tích đất tơi cần vận chuyển là:", ["400 m³", "500 m³", "575 m³", "625 m³"], 3, "V đất tơi = Ks × V nguyên thổ = 1,25 × 500 = 625 m³. Đáp án 400 m³ là kết quả khi chia thay vì nhân."],
+    ["Hệ số mái dốc m của hố đào được tính theo công thức nào?", ["m = H / B", "m = H × B", "m = B / H", "m = B − H"], 2, "m = B / H = cotg α, trong đó B là hình chiếu ngang của mái dốc và H là chiều sâu hố đào. Mái càng thoải thì m càng lớn."],
+    ["Hố móng hình chóp cụt có đáy trên a×b, đáy dưới c×d, chiều sâu H. Công thức tính thể tích là:", ["V = H/3 × [ab + cd + (a+c)(b+d)]", "V = H/2 × (ab + cd)", "V = H × (a+c)(b+d)/4", "V = H/6 × [ab + cd + (a+c)(b+d)]"], 3, "Công thức chuẩn là V = H/6 × [ab + cd + (a+c)(b+d)]. Kiểm tra với lăng trụ a=c, b=d: V = H/6 × 6ab = H·ab."],
+    ["Mục đích chính của việc hạ mực nước ngầm khi thi công hố móng là:", ["Làm tăng độ ẩm của đất để dễ đầm", "Giữ cho hố móng khô ráo và tránh mất ổn định đáy hố, mái hố", "Giảm hệ số mái dốc xuống bằng 0", "Tăng hệ số tơi xốp của đất"], 1, "Nước ngầm làm đất yếu đi, gây sạt mái, trồi đáy hoặc cát chảy. Hạ mực nước giúp thi công trong điều kiện khô và an toàn."],
+    ["Máy đào gầu nghịch thích hợp nhất cho việc nào sau đây?", ["Đào đất ở vị trí cao hơn mặt bằng máy đứng", "Đào hố móng, hào, rãnh ở vị trí thấp hơn mặt bằng máy đứng", "San phẳng mặt bằng trên diện rộng", "Đầm chặt lớp đất đắp"], 1, "Gầu nghịch đào xuống dưới mặt bằng máy đứng nên rất hợp với hố móng, hào, rãnh. Gầu thuận mới đào đất ở cao hơn chỗ máy đứng."],
+    ["Để đầm chặt đất rời (cát, cát pha) hiệu quả, nên dùng loại thiết bị nào?", ["Lu rung hoặc đầm rung", "Chỉ dùng búa gõ nhẹ bằng tay", "Máy xúc gầu dây", "Lu chân cừu"], 0, "Rung làm các hạt đất rời sắp xếp lại chặt hơn. Lu chân cừu phù hợp với đất dính (sét, sét pha)."],
+    ["Độ ẩm tối ưu của đất khi đầm là độ ẩm mà tại đó:", ["Đất có độ rỗng lớn nhất", "Đất bão hòa nước hoàn toàn", "Với một công đầm nhất định, đất đạt dung trọng khô lớn nhất", "Đất có độ lún lớn nhất sau khi đắp"], 2, "Từ thí nghiệm đầm nén Proctor ta xác định được độ ẩm tối ưu và dung trọng khô lớn nhất. Đầm đất quá khô hoặc quá ướt đều khó đạt độ chặt yêu cầu."],
+    ["Khi hố móng sâu, mặt bằng chật không thể đào mái dốc, giải pháp thường dùng để chống sạt lở vách hố đào là:", ["Tăng tốc độ đào để kịp đổ móng", "Đào mái dốc đứng và để trống", "Dùng tường cừ (cừ thép, cừ larsen...) kết hợp thanh chống hoặc neo", "Đổ thêm đất tơi lên miệng hố"], 2, "Tường cừ cùng hệ chống hoặc neo giữ vách hố đào ổn định khi không có chỗ làm mái dốc. Đổ đất lên miệng hố còn làm tăng tải trọng và nguy cơ sạt."]
+  ];
+  var root = document.getElementById("quiz"), i = 0, score = 0;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function show() {
+    root.textContent = "";
+    if (i >= Q.length) {
+      root.appendChild(el("p", "q-text", "Bạn đúng " + score + "/" + Q.length + " câu."));
+      root.appendChild(el("p", "q-exp", score >= 8 ? "Rất tốt, bạn nắm chắc chương này." : "Hãy xem lại các câu sai ở phần giải thích rồi làm lại."));
+      var again = el("button", "q-next", "Làm lại"); again.type = "button";
+      again.onclick = function () { i = 0; score = 0; show(); };
+      root.appendChild(again); return;
+    }
+    var q = Q[i], done = false;
+    root.appendChild(el("div", "q-meta", "Câu " + (i + 1) + "/" + Q.length + " · Điểm: " + score));
+    root.appendChild(el("p", "q-text", q[0]));
+    var box = el("div", "opts"), btns = [];
+    q[1].forEach(function (t, k) {
+      var b = el("button", "opt", String.fromCharCode(65 + k) + ". " + t); b.type = "button";
+      b.onclick = function () {
+        if (done) return; done = true;
+        if (k === q[2]) score++; else b.classList.add("bad");
+        btns[q[2]].classList.add("good");
+        btns.forEach(function (x) { x.disabled = true; });
+        root.appendChild(el("p", "q-exp", (k === q[2] ? "Chính xác. " : "Chưa đúng. ") + q[3]));
+        var n = el("button", "q-next", i === Q.length - 1 ? "Xem kết quả" : "Câu tiếp theo"); n.type = "button";
+        n.onclick = function () { i++; show(); };
+        root.appendChild(n); n.focus();
+      };
+      btns.push(b); box.appendChild(b);
+    });
+    root.appendChild(box);
+  }
+  show();
+})();
+</script>
+
+<footer><div class="wrap">Trang ôn tập do sinh viên chia sẻ, không phải trang chính thức của nhà trường.</div></footer>
+
+<script>
+(function () {
+  var f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
+  function say(t, c) { msg.textContent = t; msg.className = c || ""; }
+  f.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var name = f.name.value.trim(), email = f.email.value.trim().toLowerCase();
+    if (!name) { say("Hãy nhập họ và tên.", "err"); return; }
+    if (!/^[a-z0-9._%+-]+@gmail\.com$/.test(email)) { say("Hãy nhập địa chỉ Gmail hợp lệ, ví dụ ten.ban@gmail.com.", "err"); return; }
+    go.disabled = true; say("Đang gửi đăng ký...");
+    try {
+      var c = window.claude;
+      var db = c && await c.use("db"), user = c && await c.use("user");
+      if (!db || !user) { say("Chưa gửi được. Hãy đăng nhập Claude rồi đăng ký lại.", "err"); return; }
+      var id = await user.id();
+      await db.doc("signups/" + id).set({ name: name, email: email, at: new Date().toISOString() });
+      say("Đã đăng ký thành công cho " + email + ".", "ok");
+      f.reset();
+    } catch (err) {
+      say("Chưa gửi được đăng ký. Hãy thử lại sau ít phút.", "err");
+    } finally { go.disabled = false; }
+  });
+})();
+</script>
+
+</body></html>
